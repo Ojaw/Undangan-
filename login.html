@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaeyzaNetwork Hotspot</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .card-login {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            max-width: 450px;
+            width: 100%;
+            background-color: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+        }
+        .card-header {
+            background: linear-gradient(to right, #fa709a 0%, #fee140 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: none;
+        }
+        .card-header h2 {
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .card-header p {
+            margin: 0;
+            opacity: 0.9;
+        }
+        .card-body {
+            padding: 30px;
+        }
+        .nav-pills .nav-link {
+            border-radius: 50px;
+            color: #555;
+            font-weight: 600;
+        }
+        .nav-pills .nav-link.active {
+            background: linear-gradient(to right, #fa709a, #fee140);
+            color: white;
+            border: none;
+        }
+        .form-control {
+            border-radius: 50px;
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+        }
+        .form-control:focus {
+            border-color: #fa709a;
+            box-shadow: 0 0 0 0.2rem rgba(250,112,154,0.25);
+        }
+        .input-group-text {
+            background: transparent;
+            border: none;
+            color: #999;
+        }
+        .btn-login {
+            background: linear-gradient(to right, #fa709a, #fee140);
+            border: none;
+            border-radius: 50px;
+            padding: 12px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: white;
+            width: 100%;
+            transition: transform 0.2s;
+            margin-top: 10px;
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(250,112,154,0.4);
+        }
+        .alert-custom {
+            border-radius: 50px;
+            background-color: #f8d7da;
+            color: #721c24;
+            text-align: center;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        .footer-text {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .footer-text a {
+            color: #fa709a;
+            text-decoration: none;
+        }
+        .logo {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+        .password-wrapper {
+            transition: all 0.3s;
+        }
+    </style>
+    <!-- MD5 MikroTik (embedded) -->
+    <script type="text/javascript">
+        // ... (kode MD5 sama seperti sebelumnya, tidak diubah) ...
+        // Untuk menghemat tempat, saya tidak menyalin ulang fungsi MD5 di sini.
+        // Silakan gunakan kode MD5 yang sudah diberikan pada jawaban sebelumnya.
+        // Pastikan seluruh fungsi hex_md5, core_md5, dll. ada di sini.
+  // Fungsi md5 dari MikroTik (tidak perlu file terpisah)
+        function md5_vm_test() { return hex_md5("abc") == "900150983cd24fb0d6963f7d28e17f72"; }
+        var hexcase = 0; var b64pad = ""; var chrsz = 8;
+        function hex_md5(s) { return binl2hex(core_md5(str2binl(s), s.length * chrsz)); }
+        function b64_md5(s) { return binl2b64(core_md5(str2binl(s), s.length * chrsz)); }
+        function str_md5(s) { return binl2str(core_md5(str2binl(s), s.length * chrsz)); }
+        function hex_hmac_md5(key, data) { return binl2hex(core_hmac_md5(key, data)); }
+        function b64_hmac_md5(key, data) { return binl2b64(core_hmac_md5(key, data)); }
+        function str_hmac_md5(key, data) { return binl2str(core_hmac_md5(key, data)); }
+        function core_md5(x, len) {
+            x[len >> 5] |= 0x80 << ((len) % 32); x[(((len + 64) >>> 9) << 4) + 14] = len;
+            var a = 1732584193; var b = -271733879; var c = -1732584194; var d = 271733878;
+            for (var i = 0; i < x.length; i += 16) {
+                var olda = a; var oldb = b; var oldc = c; var oldd = d;
+                a = md5_ff(a, b, c, d, x[i+0], 7, -680876936); d = md5_ff(d, a, b, c, x[i+1], 12, -389564586);
+                c = md5_ff(c, d, a, b, x[i+2], 17, 606105819); b = md5_ff(b, c, d, a, x[i+3], 22, -1044525330);
+                a = md5_ff(a, b, c, d, x[i+4], 7, -176418897); d = md5_ff(d, a, b, c, x[i+5], 12, 1200080426);
+                c = md5_ff(c, d, a, b, x[i+6], 17, -1473231341); b = md5_ff(b, c, d, a, x[i+7], 22, -45705983);
+                a = md5_ff(a, b, c, d, x[i+8], 7, 1770035416); d = md5_ff(d, a, b, c, x[i+9], 12, -1958414417);
+                c = md5_ff(c, d, a, b, x[i+10], 17, -42063); b = md5_ff(b, c, d, a, x[i+11], 22, -1990404162);
+                a = md5_ff(a, b, c, d, x[i+12], 7, 1804603682); d = md5_ff(d, a, b, c, x[i+13], 12, -40341101);
+                c = md5_ff(c, d, a, b, x[i+14], 17, -1502002290); b = md5_ff(b, c, d, a, x[i+15], 22, 1236535329);
+                a = md5_gg(a, b, c, d, x[i+1], 5, -165796510); d = md5_gg(d, a, b, c, x[i+6], 9, -1069501632);
+                c = md5_gg(c, d, a, b, x[i+11], 14, 643717713); b = md5_gg(b, c, d, a, x[i+0], 20, -373897302);
+                a = md5_gg(a, b, c, d, x[i+5], 5, -701558691); d = md5_gg(d, a, b, c, x[i+10], 9, 38016083);
+                c = md5_gg(c, d, a, b, x[i+15], 14, -660478335); b = md5_gg(b, c, d, a, x[i+4], 20, -405537848);
+                a = md5_gg(a, b, c, d, x[i+9], 5, 568446438); d = md5_gg(d, a, b, c, x[i+14], 9, -1019803690);
+                c = md5_gg(c, d, a, b, x[i+3], 14, -187363961); b = md5_gg(b, c, d, a, x[i+8], 20, 1163531501);
+                a = md5_gg(a, b, c, d, x[i+13], 5, -1444681467); d = md5_gg(d, a, b, c, x[i+2], 9, -51403784);
+                c = md5_gg(c, d, a, b, x[i+7], 14, 1735328473); b = md5_gg(b, c, d, a, x[i+12], 20, -1926607734);
+                a = md5_hh(a, b, c, d, x[i+5], 4, -378558); d = md5_hh(d, a, b, c, x[i+8], 11, -2022574463);
+                c = md5_hh(c, d, a, b, x[i+11], 16, 1839030562); b = md5_hh(b, c, d, a, x[i+14], 23, -35309556);
+                a = md5_hh(a, b, c, d, x[i+1], 4, -1530992060); d = md5_hh(d, a, b, c, x[i+4], 11, 1272893353);
+                c = md5_hh(c, d, a, b, x[i+7], 16, -155497632); b = md5_hh(b, c, d, a, x[i+10], 23, -1094730640);
+                a = md5_hh(a, b, c, d, x[i+13], 4, 681279174); d = md5_hh(d, a, b, c, x[i+0], 11, -358537222);
+                c = md5_hh(c, d, a, b, x[i+3], 16, -722521979); b = md5_hh(b, c, d, a, x[i+6], 23, 76029189);
+                a = md5_hh(a, b, c, d, x[i+9], 4, -640364487); d = md5_hh(d, a, b, c, x[i+12], 11, -421815835);
+                c = md5_hh(c, d, a, b, x[i+15], 16, 530742520); b = md5_hh(b, c, d, a, x[i+2], 23, -995338651);
+                a = md5_ii(a, b, c, d, x[i+0], 6, -198630844); d = md5_ii(d, a, b, c, x[i+7], 10, 1126891415);
+                c = md5_ii(c, d, a, b, x[i+14], 15, -1416354905); b = md5_ii(b, c, d, a, x[i+5], 21, -57434055);
+                a = md5_ii(a, b, c, d, x[i+12], 6, 1700485571); d = md5_ii(d, a, b, c, x[i+3], 10, -1894986606);
+                c = md5_ii(c, d, a, b, x[i+10], 15, -1051523); b = md5_ii(b, c, d, a, x[i+1], 21, -2054922799);
+                a = md5_ii(a, b, c, d, x[i+8], 6, 1873313359); d = md5_ii(d, a, b, c, x[i+15], 10, -30611744);
+                c = md5_ii(c, d, a, b, x[i+6], 15, -1560198380); b = md5_ii(b, c, d, a, x[i+13], 21, 1309151649);
+                a = md5_ii(a, b, c, d, x[i+4], 6, -145523070); d = md5_ii(d, a, b, c, x[i+11], 10, -1120210379);
+                c = md5_ii(c, d, a, b, x[i+2], 15, 718787259); b = md5_ii(b, c, d, a, x[i+9], 21, -343485551);
+                a = safe_add(a, olda); b = safe_add(b, oldb); c = safe_add(c, oldc); d = safe_add(d, oldd);
+            }
+            return Array(a, b, c, d);
+        }
+        function md5_cmn(q, a, b, x, s, t) { return safe_add(bit_rol(safe_add(safe_add(a, q), safe_add(x, t)), s), b); }
+        function md5_ff(a, b, c, d, x, s, t) { return md5_cmn((b & c) | ((~b) & d), a, b, x, s, t); }
+        function md5_gg(a, b, c, d, x, s, t) { return md5_cmn((b & d) | (c & (~d)), a, b, x, s, t); }
+        function md5_hh(a, b, c, d, x, s, t) { return md5_cmn(b ^ c ^ d, a, b, x, s, t); }
+        function md5_ii(a, b, c, d, x, s, t) { return md5_cmn(c ^ (b | (~d)), a, b, x, s, t); }
+        function safe_add(x, y) { var lsw = (x & 0xFFFF) + (y & 0xFFFF); var msw = (x >> 16) + (y >> 16) + (lsw >> 16); return (msw << 16) | (lsw & 0xFFFF); }
+        function bit_rol(num, cnt) { return (num << cnt) | (num >>> (32 - cnt)); }
+        function str2binl(str) { var bin = Array(); var mask = (1 << chrsz) - 1; for (var i = 0; i < str.length * chrsz; i += chrsz) bin[i>>5] |= (str.charCodeAt(i / chrsz) & mask) << (i%32); return bin; }
+        function binl2str(bin) { var str = ""; var mask = (1 << chrsz) - 1; for (var i = 0; i < bin.length * 32; i += chrsz) str += String.fromCharCode((bin[i>>5] >>> (i%32)) & mask); return str; }
+        function binl2hex(binarray) { var hex_tab = hexcase ? "0123456789ABCDEF" : "0123456789abcdef"; var str = ""; for (var i = 0; i < binarray.length * 4; i++) { str += hex_tab.charAt((binarray[i>>2] >> ((i%4)*8+4)) & 0xF) + hex_tab.charAt((binarray[i>>2] >> ((i%4)*8)) & 0xF); } return str; }
+        function binl2b64(binarray) { var tab = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"; var str = ""; for (var i = 0; i < binarray.length * 4; i += 3) { var triplet = (((binarray[i>>2] >> 8 * (i%4)) & 0xFF) << 16) | (((binarray[i+1>>2] >> 8 * ((i+1)%4)) & 0xFF) << 8) | ((binarray[i+2>>2] >> 8 * ((i+2)%4)) & 0xFF); for (var j = 0; j < 4; j++) { if (i * 8 + j * 6 > binarray.length * 32) str += b64pad; else str += tab.charAt((triplet >> 6*(3-j)) & 0x3F); } } return str; }
+        function hexMD5(s) { return hex_md5(s); }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="card card-login">
+            <div class="card-header">
+                <div class="logo">
+                    <i class="fas fa-wifi"></i>
+                </div>
+                <h2>FaeyzaNetwork</h2>
+                <p>Hotspot Area</p>
+            </div>
+            <div class="card-body">
+                <!-- Navbar pilihan login -->
+                <ul class="nav nav-pills nav-justified mb-4" id="loginTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="member-tab" data-bs-toggle="pill" data-bs-target="#member" type="button" role="tab" aria-controls="member" aria-selected="true">Member</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="voucher-tab" data-bs-toggle="pill" data-bs-target="#voucher" type="button" role="tab" aria-controls="voucher" aria-selected="false">Voucher</button>
+                    </li>
+                </ul>
+
+                <!-- Tab panes (hanya sebagai penanda, form tetap di luar) -->
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="member" role="tabpanel" aria-labelledby="member-tab"></div>
+                    <div class="tab-pane fade" id="voucher" role="tabpanel" aria-labelledby="voucher-tab"></div>
+                </div>
+
+                <!-- Form login -->
+                $(if error)
+                <div class="alert alert-custom">
+                    <i class="fas fa-exclamation-circle"></i> $(error)
+                </div>
+                $(endif)
+
+                <form method="post" action="$(link-login-only)" id="loginForm">
+                    <input type="hidden" name="dst" value="$(link-orig)" />
+                    <input type="hidden" name="popup" value="true" />
+                    <input type="hidden" name="md5_pass" id="md5_pass" value="" />
+
+                    <!-- Username field -->
+                    <div class="input-group mb-3">
+                        <span class="input-group-text" id="basic-addon1"><i class="fas fa-user"></i></span>
+                        <input type="text" class="form-control" placeholder="Username" name="username" value="$(username)" required autocomplete="off">
+                    </div>
+
+                    <!-- Password field (dengan wrapper untuk disembunyikan saat voucher) -->
+                    <div class="input-group mb-3 password-wrapper" id="passwordWrapper">
+                        <span class="input-group-text" id="basic-addon2"><i class="fas fa-lock"></i></span>
+                        <input type="password" class="form-control" placeholder="Password" name="password" id="password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-login" onclick="return doLogin()">MASUK <i class="fas fa-arrow-right"></i></button>
+                </form>
+
+                <div class="footer-text">
+                    <p>Dengan login, Anda setuju dengan <a href="#">syarat & ketentuan</a> yang berlaku.</p>
+                    <p>&copy; 2025 FaeyzaNetwork. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS (untuk tab) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const memberTab = document.getElementById('member-tab');
+        const voucherTab = document.getElementById('voucher-tab');
+        const passwordWrapper = document.getElementById('passwordWrapper');
+        const passwordInput = document.getElementById('password');
+        const usernameInput = document.getElementById('username'); // pastikan id ini ada di input username
+
+        function setLoginType(type) {
+            if (type === 'member') {
+                passwordWrapper.style.display = 'flex';
+                passwordInput.required = true;
+                passwordInput.disabled = false;
+            } else {
+                passwordWrapper.style.display = 'none';
+                passwordInput.required = false;
+                passwordInput.disabled = true;
+                passwordInput.value = ''; // kosongkan password
+            }
+        }
+
+        memberTab.addEventListener('click', function() {
+            setLoginType('member');
+        });
+        
+        voucherTab.addEventListener('click', function() {
+            setLoginType('voucher');
+        });
+
+        setLoginType('member');
+    });
+
+    function doLogin() {
+        var password = document.getElementById('password');
+        var md5_pass = document.getElementById('md5_pass');
+        var isVoucherMode = document.getElementById('passwordWrapper').style.display === 'none';
+        
+        var passwordValue = '';
+        
+        if (isVoucherMode) {
+            // MODE VOUCHER: gunakan username sebagai password (karena user = password)
+            var username = document.querySelector('input[name="username"]').value;
+            passwordValue = username;
+        } else {
+            // MODE MEMBER: gunakan password yang diinput
+            passwordValue = password.value;
+        }
+        
+        md5_pass.value = hexMD5('$(chap-id)' + passwordValue);
+        return true;
+    }
+</script>
+</body>
+</html>
